@@ -82,12 +82,12 @@ The Mermaid source is also saved as [`uml-class-diagram.mmd`](uml-class-diagram.
 
 ```text
 src/
-��� BankAccount.java
-��� BankAcountDecorator.java
-��� SavingsAccount.java
-��� GSave.java
-��� UpSave.java
-��� Cimb.java
+  BankAccount.java
+  BankAcountDecorator.java
+  SavingsAccount.java
+  GSave.java
+  UpSave.java
+  Cimb.java
 ```
 
 ## Run
