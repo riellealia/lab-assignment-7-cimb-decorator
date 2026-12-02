@@ -1,0 +1,46 @@
+classDiagram
+    direction TB
+
+    class BankAccount {
+        <<interface>>
+        +showAccountType() String
+        +getInterestRate() double
+        +getBalance() double
+        +showBenefits() String
+        +computeBalanceWithInterest() double
+        +showInfo() String
+    }
+
+    class SavingsAccount {
+        -accountNumber int
+        -accountName String
+        -balance double
+        +setAccountNumber(int) void
+        +getAccountNumber() int
+        +setAccountName(String) void
+        +getAccountName() String
+        +setBalance(double) void
+        +getBalance() double
+    }
+
+    class BankAcountDecorator {
+        <<interface>>
+    }
+
+    class GSave {
+        -account BankAccount
+        +GSave(BankAccount)
+    }
+
+    class UpSave {
+        -account BankAccount
+        +UpSave(BankAccount)
+    }
+
+    BankAccount <|.. SavingsAccount
+    BankAccount <|.. BankAcountDecorator
+    BankAcountDecorator <|.. GSave
+    BankAcountDecorator <|.. UpSave
+    GSave o-- BankAccount : wraps
+    UpSave o-- BankAccount : wraps
+
